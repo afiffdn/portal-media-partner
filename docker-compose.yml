@@ -1,0 +1,118 @@
+# ==============================================================================
+# PORTAL MEDIA PARTNER KOTA PALU — Docker Compose Produksi (App + MySQL 8.4)
+#
+# Penggunaan di Server Diskominfosantik:
+#   1. Salin .env.example menjadi .env lalu isi BETTER_AUTH_SECRET, password MySQL, & domain
+#   2. Jalankan aplikasi + MySQL 8.4:
+#        docker compose up -d --build
+#   3. Opsional — aktifkan reverse proxy Nginx bawaan:
+#        docker compose --profile proxy up -d --build
+# ==============================================================================
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: portal-media-palu-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: "${BUSINESS_DB_NAME:-palu_media_portal}"
+      BUSINESS_DB_NAME: "${BUSINESS_DB_NAME:-palu_media_portal}"
+      AUTH_DB_NAME: "${AUTH_DB_NAME:-palu_media_auth}"
+      MYSQL_USER: "${BUSINESS_DB_USER:-palu_portal}"
+      MYSQL_PASSWORD: "${BUSINESS_DB_PASSWORD:?Set BUSINESS_DB_PASSWORD di .env sebelum menjalankan Docker}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD di .env sebelum menjalankan Docker}"
+      TZ: "Asia/Makassar"
+    volumes:
+      - portal_mysql_data:/var/lib/mysql
+      - ./database/mysql:/docker-entrypoint-initdb.d:ro
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_connections=150
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - portal_net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: diskominfo-palu/portal-media-partner:latest
+    container_name: portal-media-palu-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_DRIVER: mysql
+      BUSINESS_DB_HOST: mysql
+      BUSINESS_DB_PORT: 3306
+      AUTH_DB_HOST: mysql
+      AUTH_DB_PORT: 3306
+      LPJ_PRIVATE_STORAGE_DIR: /app/storage/private/lpj
+    ports:
+      - "${APP_BIND_HOST:-127.0.0.1}:${APP_PORT:-3000}:3000"
+    volumes:
+      - portal_lpj_storage:/app/storage/private/lpj
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - portal_net
+
+  # Opsional: Reverse proxy Nginx siap pakai (jalankan dengan --profile proxy)
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: portal-media-palu-nginx
+    profiles: ["proxy"]
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/nginx/portal-media-palu.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/ssl:/etc/nginx/ssl:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - portal_net
+
+volumes:
+  portal_mysql_data:
+    name: portal_media_palu_mysql_data
+  portal_lpj_storage:
+    name: portal_media_palu_lpj_storage
+
+networks:
+  portal_net:
+    driver: bridge

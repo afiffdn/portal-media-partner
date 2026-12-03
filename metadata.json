@@ -1,0 +1,6 @@
+{
+  "name": "Portal Media Partner Kota Palu",
+  "description": "Sistem informasi resmi pengelolaan Media Partner dan Laporan Pertanggungjawaban (LPJ) Pemerintah Kota Palu — Diskominfosantik Bidang PIKP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,325 @@
+openapi: 3.1.0
+info:
+  title: Portal Media Partner Kota Palu API
+  version: 1.0.0
+  description: >
+    Spesifikasi kontrak REST API `/api/v1` untuk Portal Media Partner Pemerintah Kota Palu
+    (Diskominfosantik Bidang PIKP). Didesain agar identik antara backend Laravel produksi
+    dan implementasi Express BFF lokal pada lingkungan AI Studio.
+servers:
+  - url: /api/v1
+    description: Local unified Express API (atau proxy ke LARAVEL_API_BASE_URL)
+components:
+  securitySchemes:
+    BetterAuthSessionOrJwt:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        Verifikasi melalui Better Auth JWKS (`/api/auth/jwks`) untuk komunikasi antarlayanan
+        Next.js -> Laravel, atau cookie sesi HttpOnly Better Auth.
+paths:
+  /auth/bootstrap-status:
+    get:
+      tags: [Authentication]
+      summary: Memeriksa apakah akun Super Admin awal sudah diaktivasi
+      responses:
+        '200': { description: Status aktivasi awal }
+  /auth/bootstrap:
+    post:
+      tags: [Authentication]
+      summary: Aktivasi satu kali akun Super Admin (terkunci otomatis setelah klaim)
+      responses:
+        '201': { description: Akun awal berhasil dibuat }
+        '403': { description: Sistem sudah teraktivasi }
+  /auth/me:
+    get:
+      tags: [Authentication]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Memetakan sesi/JWT Better Auth ke profil user internal, role, dan daftar Media Partner terkait
+      responses:
+        '200': { description: Profil terautentikasi }
+        '401': { description: Tidak terautentikasi }
+  /public/statistics:
+    get:
+      tags: [Public]
+      summary: Statistik jumlah Media Partner aktif, kategori, dan periode LPJ berjalan
+      responses:
+        '200': { description: Ringkasan statistik publik }
+  /public/categories:
+    get:
+      tags: [Public]
+      summary: Daftar kategori media aktif beserta jumlah Media Partner aktif
+      responses:
+        '200': { description: Daftar kategori }
+  /public/media-partners:
+    get:
+      tags: [Public]
+      summary: Direktori Media Partner berstatus aktif dengan pencarian, filter kategori, dan pagination
+      parameters:
+        - { name: search, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, default: 12 } }
+      responses:
+        '200': { description: Daftar terpaginasi Media Partner aktif }
+  /public/media-partners/{slug}:
+    get:
+      tags: [Public]
+      summary: Detail satu Media Partner aktif berdasarkan slug
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Detail Media Partner }
+        '404': { description: Tidak ditemukan atau nonaktif }
+  /admin/dashboard:
+    get:
+      tags: [Admin]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Ringkasan statistik operasional, antrean verifikasi LPJ, dan aktivitas terbaru
+      responses:
+        '200': { description: Data ringkasan admin }
+  /admin/media-partners:
+    get:
+      tags: [Admin Media Partner]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar seluruh Media Partner (aktif & nonaktif) dengan pencarian & filter
+      responses:
+        '200': { description: Daftar Media Partner }
+    post:
+      tags: [Admin Media Partner]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Membuat Media Partner baru (Admin & Super Admin)
+      responses:
+        '201': { description: Media Partner dibuat }
+  /admin/media-partners/{id}:
+    get:
+      tags: [Admin Media Partner]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Detail Media Partner beserta akun terhubung & riwayat LPJ
+      responses:
+        '200': { description: Detail lengkap }
+    patch:
+      tags: [Admin Media Partner]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Memperbarui profil resmi atau status aktif/nonaktif Media Partner
+      responses:
+        '200': { description: Data diperbarui }
+  /admin/categories:
+    get:
+      tags: [Admin Categories]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar kategori media
+      responses:
+        '200': { description: OK }
+    post:
+      tags: [Admin Categories]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Tambah kategori media
+      responses:
+        '201': { description: Dibuat }
+  /admin/users:
+    get:
+      tags: [Admin Users]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar akun pengguna beserta role dan relasi Media Partner
+      responses:
+        '200': { description: OK }
+    post:
+      tags: [Admin Users]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Membuat akun pengguna baru (terintegrasi Better Auth)
+      responses:
+        '201': { description: Akun dibuat }
+  /admin/users/{id}:
+    patch:
+      tags: [Admin Users]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Mengubah status aktif, role (khusus Super Admin), atau relasi Media Partner
+      responses:
+        '200': { description: Akun diperbarui }
+  /admin/roles:
+    get:
+      tags: [Admin Roles]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar 4 peran resmi beserta matriks kewenangan RBAC
+      responses:
+        '200': { description: OK }
+  /admin/lpj-types:
+    get:
+      tags: [Admin LPJ Requirements]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar master jenis dokumen persyaratan LPJ
+      responses:
+        '200': { description: OK }
+    post:
+      tags: [Admin LPJ Requirements]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Tambah master jenis dokumen persyaratan LPJ
+      responses:
+        '201': { description: Dibuat }
+  /admin/lpj-periods:
+    get:
+      tags: [Admin LPJ Periods]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar periode LPJ fleksibel
+      responses:
+        '200': { description: OK }
+    post:
+      tags: [Admin LPJ Periods]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Buat periode LPJ baru beserta snapshot target dan snapshot persyaratan
+      responses:
+        '201': { description: Periode dibuat }
+  /admin/lpj-periods/{id}:
+    get:
+      tags: [Admin LPJ Periods]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Detail periode LPJ, snapshot target, persyaratan, dan status pengumpulan
+      responses:
+        '200': { description: OK }
+    patch:
+      tags: [Admin LPJ Periods]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Ubah status periode atau deadline pengumpulan
+      responses:
+        '200': { description: Diperbarui }
+  /admin/lpj-periods/{id}/targets:
+    post:
+      tags: [Admin LPJ Targets]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Menambahkan target Media Partner secara manual ke periode tertentu
+      responses:
+        '201': { description: Target ditambahkan }
+  /admin/lpj-periods/{id}/late-permissions:
+    post:
+      tags: [Admin Late Permissions]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Memberikan izin keterlambatan eksplisit per Media Partner dan periode
+      responses:
+        '200': { description: Izin dicatat }
+  /admin/lpj-submissions:
+    get:
+      tags: [Admin LPJ Submissions]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar seluruh submission LPJ dengan filter periode & status
+      responses:
+        '200': { description: OK }
+  /admin/lpj-submissions/{id}:
+    get:
+      tags: [Admin LPJ Submissions]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Detail submission LPJ, seluruh item persyaratan, versi dokumen, dan riwayat review
+      responses:
+        '200': { description: OK }
+  /admin/lpj-submissions/{id}/review:
+    post:
+      tags: [Admin LPJ Reviews]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Memverifikasi item dokumen atau menetapkan keputusan submission (under_review, revision_required, approved, rejected, reopened)
+      responses:
+        '200': { description: Review tercatat }
+  /admin/activity-logs:
+    get:
+      tags: [Admin Activity Logs]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Jejak audit tindakan penting sistem (tanpa secret/password)
+      responses:
+        '200': { description: OK }
+  /admin/settings:
+    get:
+      tags: [Admin Settings]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Membaca konfigurasi sistem (batas ukuran file, format diperbolehkan, info instansi)
+      responses:
+        '200': { description: OK }
+    patch:
+      tags: [Admin Settings]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Memperbarui konfigurasi sistem (Super Admin / Admin)
+      responses:
+        '200': { description: Diperbarui }
+  /media/dashboard:
+    get:
+      tags: [Media Dashboard]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Ringkasan periode LPJ aktif, status pengiriman, dan notifikasi untuk Media Partner terhubung
+      responses:
+        '200': { description: OK }
+  /media/profile:
+    get:
+      tags: [Media Profile]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Profil Media Partner yang terhubung dengan akun aktif
+      responses:
+        '200': { description: OK }
+    patch:
+      tags: [Media Profile]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Memperbarui informasi kontak/deskripsi yang diizinkan (identitas resmi dikontrol admin)
+      responses:
+        '200': { description: Diperbarui }
+  /media/lpj-periods:
+    get:
+      tags: [Media LPJ Periods]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar periode LPJ yang menargetkan Media Partner milik pengguna
+      responses:
+        '200': { description: OK }
+  /media/lpj-periods/{id}:
+    get:
+      tags: [Media LPJ Periods]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Detail periode LPJ, persyaratan, izin keterlambatan, dan draft/submission milik Media Partner
+      responses:
+        '200': { description: OK }
+  /media/submissions:
+    get:
+      tags: [Media Submissions]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Riwayat pengiriman LPJ milik Media Partner terhubung
+      responses:
+        '200': { description: OK }
+  /media/submissions/{id}:
+    get:
+      tags: [Media Submissions]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Detail submission, versi dokumen, dan catatan revisi (terisolasi per tenant)
+      responses:
+        '200': { description: OK }
+  /media/lpj-periods/{id}/upload:
+    post:
+      tags: [Media File Upload]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Mengunggah satu atau beberapa file sebagai versi baru (batch) pada item persyaratan tertentu
+      responses:
+        '201': { description: Versi dokumen baru tersimpan di private storage }
+  /media/lpj-periods/{id}/submit:
+    post:
+      tags: [Media Submissions]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Mengirimkan LPJ setelah seluruh persyaratan wajib terunggah dan deadline/izin keterlambatan valid
+      responses:
+        '200': { description: LPJ terkirim }
+  /files/{fileId}/download:
+    get:
+      tags: [Media File Download]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Endpoint unduh file privat terotorisasi (memeriksa peran & kepemilikan Media Partner)
+      responses:
+        '200': { description: Stream file privat }
+        '403': { description: Akses lintas Media Partner ditolak }
+  /notifications:
+    get:
+      tags: [Notifications]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Daftar notifikasi pengguna terautentikasi
+      responses:
+        '200': { description: OK }
+  /notifications/{id}/read:
+    patch:
+      tags: [Notifications]
+      security: [{ BetterAuthSessionOrJwt: [] }]
+      summary: Menandai notifikasi telah dibaca
+      responses:
+        '200': { description: OK }

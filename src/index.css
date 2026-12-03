@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Komdigi / Diskominfosantik Kota Palu Institutional Color System */
+  --color-kd-canvas: #F1F5FA;
+  --color-kd-workspace: #F5F8FC;
+  --color-kd-surface: #FFFFFF;
+  --color-kd-tint: #EFF4FA;
+  --color-kd-navy: #0B2545;
+  --color-kd-navy-mid: #133C6D;
+  --color-kd-blue: #1D63B8;
+  --color-kd-gold: #F2B705;
+  --color-kd-gold-hover: #DFA600;
+  --color-kd-gold-ink: #C58B00;
+  --color-kd-ink: #0F1E33;
+  --color-kd-muted: #5A6B82;
+  --color-kd-border: #DCE4EF;
+}
+
+@layer base {
+  :root {
+    --kd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --kd-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #1D63B8;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-kd-ink);
+    background-color: var(--color-kd-canvas);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: var(--kd-ring);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    transition: border-color 180ms var(--kd-ease),
+      box-shadow 180ms var(--kd-ease),
+      background-color 180ms var(--kd-ease);
+  }
+
+  button,
+  a {
+    transition: color 180ms var(--kd-ease),
+      background-color 180ms var(--kd-ease),
+      border-color 180ms var(--kd-ease),
+      box-shadow 180ms var(--kd-ease),
+      transform 180ms var(--kd-ease);
+  }
+}
+
+@keyframes civic-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.civic-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 37, 69, 0.05) 25%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(11, 37, 69, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: civic-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

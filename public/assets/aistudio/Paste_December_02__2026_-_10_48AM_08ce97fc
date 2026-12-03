@@ -1,0 +1,761 @@
+MASTER PROMPT — PORTAL MEDIA PARTNER KOTA PALU
+Bertindaklah sebagai Senior Full-Stack Engineer, Software Architect, UI/UX Designer, Database Architect, dan Application Security Engineer yang bertanggung jawab membangun aplikasi pemerintahan yang akan digunakan dalam operasional nyata.
+
+Bangun aplikasi bernama:
+
+PORTAL MEDIA PARTNER KOTA PALU
+
+Aplikasi ini merupakan sistem informasi resmi untuk pengelolaan Media Partner Pemerintah Kota Palu, khususnya pada Dinas Komunikasi, Informatika, Persandian dan Statistik Kota Palu (Diskominfosantik), Bidang Pengelolaan Informasi dan Komunikasi Publik (PIKP).
+
+Aplikasi harus memiliki kualitas production-oriented: arsitektur terstruktur, database relasional, autentikasi aman, otorisasi berbasis peran, UI/UX profesional, responsif, mudah dikembangkan, serta memiliki dokumentasi teknis.
+
+Jangan membuat aplikasi sekadar prototype visual. Setiap fitur yang dibuat harus memiliki alur kerja, validasi, dan integrasi data yang jelas.
+
+1. WAJIB MEMBACA DAN MENGGUNAKAN REFERENSI SKILL
+Sebelum melakukan implementasi, periksa sumber berikut. Gunakan dokumentasi dan file skill aslinya sebagai sumber acuan. Jangan hanya mengandalkan nama repository atau deskripsi singkat.
+A. Authentication — Better Auth
+Repository:
+https://github.com/better-auth/better-auth
+
+Dokumentasi penting:
+https://better-auth.com/docs/integrations/next
+https://better-auth.com/docs/adapters/mysql
+https://better-auth.com/docs/plugins/jwt
+https://better-auth.com/docs/reference/security
+https://better-auth.com/docs/concepts/session-management
+
+Gunakan Better Auth sebagai sistem autentikasi utama pada sisi Next.js.
+
+Jangan membuat sistem autentikasi password sendiri jika kemampuan yang diperlukan sudah tersedia secara resmi di Better Auth.
+
+Pelajari API, konfigurasi, plugin, database adapter, session management, dan rekomendasi keamanan sesuai versi library yang benar-benar digunakan.
+B. UI/UX — UI UX Pro Max
+Repository:
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+Baca README dan skill desain:
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/cli/assets/skills/design/SKILL.md
+
+Terapkan prinsip:
+- Design system sebelum membuat halaman.
+- Pemilihan visual berdasarkan karakter produk dan kebutuhan pengguna.
+- Typography hierarchy yang konsisten.
+- Spacing dan layout yang terukur.
+- Konsistensi komponen.
+- Responsive design.
+- Accessibility.
+- Micro-interactions yang memiliki fungsi.
+- Dashboard information architecture yang jelas.
+- Visual hierarchy yang kuat.
+Jika environment mendukung CLI atau script resmi skill, gunakan sesuai dokumentasinya. Jika tidak, terapkan metodologi desainnya berdasarkan sumber yang dapat diakses. Jangan mengaku telah menjalankan CLI yang sebenarnya tidak tersedia.
+C. Anti-Slop — Kualitas UI, Copywriting, dan Kode
+Repository:
+https://github.com/miqdadbadjuber/anti-slop
+
+Baca:
+https://github.com/miqdadbadjuber/anti-slop/blob/main/antislop.md
+
+Gunakan skill tambahan yang sesuai kebutuhan:
+- skills/antislop/SKILL.md
+- skills/antislop-ui/SKILL.md
+- skills/antislop-copywriting/SKILL.md
+- skills/antislop-human/SKILL.md
+- skills/antislop-layoutmobile/SKILL.md
+- skills/antislop-code/SKILL.md
+Terapkan mode During: gunakan aturan Anti-Slop sejak awal proses desain dan implementasi.
+
+Hindari:
+- Tampilan dashboard generik buatan AI.
+- Penggunaan gradient biru-ungu tanpa alasan desain.
+- Penggunaan card secara berlebihan.
+- Ikon dekoratif yang tidak relevan.
+- Typography yang monoton.
+- Layout yang tidak memiliki hierarki.
+- Tombol yang tidak berfungsi.
+- Dummy interaction yang terlihat seperti fitur sungguhan.
+- Placeholder data yang tidak diberi penanda.
+- Copywriting yang kaku, berulang, dan terkesan dibuat AI.
+- Komentar kode yang hanya mengulang isi kode.
+Buat file DESIGN.md sebagai pedoman visual utama. Semua halaman harus mengikuti pedoman tersebut.
+
+Sebelum menyatakan hasil selesai, jalankan Delivery Gate Anti-Slop dan berikan laporan PASS/FAIL berdasarkan pemeriksaan nyata.
+D. Security Audit — Cloudflare
+Repository:
+https://github.com/cloudflare/security-audit-skill
+
+Skill utama:
+https://github.com/cloudflare/security-audit-skill/blob/main/skills/security-audit/SKILL.md
+
+Gunakan skill ini untuk melakukan audit keamanan aplikasi.
+
+Fokus audit:
+- Authentication.
+- Authorization.
+- Role-Based Access Control.
+- Tenant isolation.
+- API security.
+- JWT verification.
+- Session management.
+- File upload dan private file access.
+- SQL injection.
+- XSS.
+- CSRF.
+- IDOR.
+- Mass assignment.
+- Rate limiting.
+- Sensitive data exposure.
+- Security misconfiguration.
+- Dependency dan supply-chain risks.
+Jika environment tidak mendukung sandbox yang diwajibkan, independent verification, atau validasi tertentu dari skill Cloudflare, jangan mengklaim audit lengkap telah dilakukan. Lakukan pemeriksaan yang memang dapat dilakukan dan tandai sisanya sebagai needs_validation.
+
+Semua referensi skill harus diperiksa terlebih dahulu. Jika tidak dapat diakses, laporkan secara jujur dan jangan mengarang isi dokumentasinya.
+
+2. ARSITEKTUR APLIKASI
+Gunakan arsitektur berikut:
+Frontend
+- Next.js App Router.
+- TypeScript.
+- Server Components jika sesuai.
+- Tailwind CSS.
+- Komponen reusable.
+- Struktur folder modular.
+- Desain responsif untuk desktop, tablet, dan smartphone.
+Authentication
+- Better Auth.
+- MySQL database adapter.
+- Better Auth session management.
+- Better Auth JWT Plugin untuk integrasi dengan Laravel API.
+- JWKS untuk verifikasi token pada backend.
+- Secure cookie dan server-side authentication.
+Backend bisnis
+- Laravel REST API.
+- API versioning: /api/v1.
+- MySQL.
+- Eloquent ORM.
+- Form Request Validation.
+- API Resources.
+- Policies dan middleware authorization.
+- Service layer untuk proses bisnis.
+- Private file storage.
+Database
+Gunakan MySQL sebagai database relasional jangka panjang.
+
+Pisahkan dengan jelas:
+1. Data identitas dan autentikasi Better Auth.
+2. Data operasional Portal Media Partner yang dikelola Laravel.
+Pastikan tabel autentikasi Better Auth tidak bentrok dengan tabel aplikasi Laravel. Gunakan database/schema terpisah atau nama tabel yang dikonfigurasi secara eksplisit.
+
+Jangan menyimpan password pengguna dua kali di dua sistem.
+Integrasi Better Auth dengan Laravel
+Ini merupakan bagian arsitektur yang sangat penting.
+
+Better Auth berjalan di sisi Next.js dan mengelola autentikasi pengguna. Laravel tetap menjadi pemilik data bisnis, role, permission, dan aturan akses aplikasi.
+
+Gunakan JWT Plugin Better Auth untuk menerbitkan token yang dapat diverifikasi layanan eksternal.
+
+Alur yang diharapkan:
+1. Pengguna login melalui Next.js menggunakan Better Auth.
+2. Better Auth membuat dan mengelola session.
+3. Next.js melakukan verifikasi session melalui server.
+4. Next.js server-side memperoleh JWT yang diperlukan untuk komunikasi dengan Laravel.
+5. Laravel memverifikasi tanda tangan JWT menggunakan JWKS dari Better Auth.
+6. Laravel memvalidasi issuer, audience, subject, expiration, dan algoritma yang diizinkan.
+7. Laravel memetakan identitas Better Auth ke akun aplikasi internal.
+8. Laravel mengambil role dan relasi Media Partner dari database bisnisnya.
+9. Laravel memeriksa authorization menggunakan middleware dan Policy pada setiap permintaan yang dilindungi.
+Ketentuan keamanan:
+- Jangan menganggap cookie Better Auth otomatis dapat digunakan Laravel.
+- Jangan membagikan BETTER_AUTH_SECRET kepada frontend atau menyimpan secret di browser.
+- Jangan menyimpan access token atau session token di localStorage.
+- Jangan mempercayai role yang dikirim dari browser.
+- Jangan menjadikan klaim role dari JWT sebagai satu-satunya sumber otorisasi.
+- Jangan menonaktifkan verifikasi signature, issuer, audience, atau expiration.
+- Gunakan token berumur pendek untuk komunikasi antarlayanan.
+- Gunakan cache JWKS dengan mekanisme pembaruan key yang aman.
+- Tangani key rotation sesuai dokumentasi Better Auth.
+- Jangan menerapkan custom token system jika JWT Plugin Better Auth sudah memenuhi kebutuhan.
+- Jika integrasi tersebut tidak dapat dilakukan secara aman, jelaskan hambatannya terlebih dahulu dan jangan membuat implementasi palsu.
+Laravel harus tetap memiliki kontrol otorisasi sendiri. Pemeriksaan akses tidak boleh hanya dilakukan di halaman atau komponen Next.js.
+
+3. GAMBARAN SISTEM
+Aplikasi terdiri dari tiga area utama:
+A. Public Website
+Halaman yang dapat diakses masyarakat tanpa login.
+
+Fitur:
+- Beranda Portal Media Partner Kota Palu.
+- Daftar Media Partner aktif.
+- Pencarian Media Partner.
+- Filter kategori media.
+- Detail Media Partner.
+- Logo, deskripsi, website, kontak, dan informasi media.
+- Statistik jumlah Media Partner aktif.
+- Informasi singkat mengenai program Media Partner Kota Palu.
+- Navigasi ke halaman login.
+Hanya Media Partner dengan status aktif yang tampil pada direktori publik.
+
+Data Media Partner tidak boleh ditentukan secara hard-coded. Semua harus berasal dari database.
+B. Admin Dashboard
+Dashboard untuk pengelola Diskominfosantik Kota Palu.
+
+Fitur:
+- Ringkasan statistik.
+- Pengelolaan Media Partner.
+- Pengelolaan kategori.
+- Pengelolaan akun pengguna.
+- Pengelolaan role.
+- Pengelolaan periode LPJ.
+- Pengelolaan dokumen persyaratan.
+- Pengelolaan target Media Partner.
+- Verifikasi LPJ.
+- Pengelolaan revisi.
+- Pemberian izin keterlambatan.
+- Riwayat aktivitas.
+- Notifikasi.
+- Laporan dan rekapitulasi.
+- Pengaturan sistem.
+C. Media Partner Dashboard
+Dashboard khusus akun Media Partner.
+
+Fitur:
+- Dashboard ringkasan.
+- Profil Media Partner.
+- Pengelolaan informasi profil sesuai hak akses.
+- Daftar periode LPJ.
+- Informasi deadline.
+- Pengisian LPJ.
+- Upload beberapa file untuk setiap jenis dokumen.
+- Riwayat pengiriman LPJ.
+- Status verifikasi.
+- Catatan revisi dari Admin.
+- Upload revisi.
+- Riwayat versi dokumen.
+- Notifikasi.
+Setiap akun Media Partner hanya boleh mengakses data Media Partner yang terhubung dengannya.
+
+4. ROLE DAN HAK AKSES
+Buat sistem dengan empat role utama:
+Super Admin
+Memiliki akses tertinggi:
+- Mengelola seluruh akun.
+- Mengelola role dan pengaturan akses.
+- Mengelola seluruh Media Partner.
+- Mengelola seluruh periode LPJ.
+- Melakukan seluruh tindakan administrasi.
+- Melihat seluruh audit log.
+Admin
+Memiliki kewenangan operasional:
+- Mengelola Media Partner.
+- Mengelola akun.
+- Mengelola kategori.
+- Membuat dan mengatur periode LPJ.
+- Memilih target Media Partner.
+- Mengelola persyaratan LPJ.
+- Memverifikasi dan menyetujui LPJ.
+- Memberikan izin keterlambatan.
+- Melihat laporan dan aktivitas sesuai kewenangan.
+Operator
+Memiliki akses operasional terbatas sesuai izin:
+- Melihat data Media Partner.
+- Membantu pengelolaan LPJ.
+- Memeriksa dokumen.
+- Memberikan catatan pemeriksaan apabila diizinkan.
+- Melihat laporan sesuai kewenangan.
+Jangan memberikan hak Super Admin kepada Operator.
+Media Partner
+- Mengelola profil yang menjadi kewenangannya.
+- Melihat periode LPJ yang ditujukan kepadanya.
+- Mengunggah dokumen.
+- Mengirim LPJ.
+- Melihat status dan riwayat.
+- Mengunggah perbaikan jika diminta.
+Terapkan RBAC dan Laravel Policy secara backend.
+
+5. MODUL DATA MEDIA PARTNER
+Buat pengelolaan Media Partner dengan atribut:
+- Nama media.
+- Slug.
+- Logo.
+- Deskripsi.
+- Website resmi.
+- Email.
+- Nomor telepon.
+- Alamat.
+- Kategori.
+- Status aktif atau tidak aktif.
+- Waktu pembuatan dan pembaruan.
+- User yang membuat dan memperbarui data.
+Ketentuan:
+- Satu Media Partner dapat memiliki lebih dari satu akun pengguna.
+- Akun pengguna dihubungkan ke Media Partner melalui tabel relasi.
+- Perubahan identitas resmi Media Partner harus memiliki kontrol administrasi.
+- Data tidak harus dihapus saat kerja sama berakhir.
+- Gunakan soft delete apabila memang diperlukan.
+- Media Partner nonaktif tidak tampil pada direktori publik.
+- Sistem tidak boleh menggunakan daftar media hard-coded atau database yang harus dibuat ulang setiap tahun.
+
+6. MODUL LPJ
+Ini merupakan salah satu fitur utama aplikasi.
+A. Pengelolaan Periode LPJ
+Admin dapat membuat periode LPJ secara fleksibel.
+
+Contoh:
+- LPJ Januari 2027.
+- LPJ Februari 2027.
+- LPJ Kegiatan Pemerintah Kota Palu.
+- LPJ Periode Kontrak.
+- LPJ Periode Khusus.
+Jangan mengunci sistem pada periode bulanan.
+
+Setiap periode memiliki:
+- Nama periode.
+- Deskripsi.
+- Jenis periode.
+- Tanggal awal laporan.
+- Tanggal akhir laporan.
+- Tanggal mulai pengumpulan.
+- Deadline pengumpulan.
+- Status periode.
+- Pembuat.
+- Waktu pembuatan.
+Bedakan:
+- Report start dan end date.
+- Submission start dan deadline.
+Keduanya memiliki fungsi berbeda.
+B. Target Media Partner
+Admin dapat memilih:
+1. Semua Media Partner aktif.
+2. Media Partner tertentu.
+Jika Admin memilih semua Media Partner aktif, sistem harus menyimpan snapshot daftar target saat periode dibuat.
+
+Media Partner yang baru ditambahkan setelah periode dibuat tidak otomatis menjadi target periode tersebut.
+
+Admin dapat menambahkan target secara manual.
+C. Persyaratan Dokumen
+Admin dapat menentukan jenis dokumen sesuai kebutuhan periode.
+
+Contoh:
+- Surat pengantar.
+- Dokumentasi publikasi.
+- Link berita.
+- Laporan kegiatan.
+- Rekapitulasi publikasi.
+- Dokumen tambahan.
+Setiap persyaratan memiliki:
+- Nama.
+- Deskripsi.
+- Wajib atau opsional.
+- Format file yang diperbolehkan.
+- Batas ukuran file.
+- Status persyaratan.
+Persyaratan harus memiliki snapshot agar perubahan master dokumen tidak mengubah periode LPJ yang sudah dibuat.
+D. Upload Dokumen
+Ketentuan:
+- Satu jenis persyaratan dapat menerima lebih dari satu file.
+- Sistem menyimpan riwayat setiap upload.
+- File lama tidak ditimpa saat revisi.
+- Beberapa file dapat dikelompokkan sebagai satu batch atau versi pengiriman.
+- Setiap versi memiliki nomor versi, waktu upload, pengunggah, dan catatan.
+- Media Partner dapat melihat versi sebelumnya.
+- File hanya dapat diunduh oleh pengguna yang memiliki hak akses.
+Gunakan private storage, bukan direktori publik yang dapat diakses langsung.
+
+Validasi MIME type, ekstensi, ukuran file, nama file, dan konten sesuai kebutuhan. Jangan mempercayai ekstensi file dari browser.
+
+Buat batas format dan ukuran file yang dapat dikonfigurasi. Jangan menganggap kebijakan format dan ukuran sebagai ketentuan final kantor sebelum ditetapkan.
+E. Pengiriman LPJ
+Aturan:
+- Satu Media Partner hanya mempunyai satu submission pada satu periode.
+- Identitas pasangan periode dan Media Partner harus unik.
+- Draft dapat disimpan.
+- Submission dapat dikirim setelah persyaratan wajib terpenuhi.
+- Pengiriman dan pembaruan dokumen dicatat dalam riwayat.
+- Submission yang sedang ditinjau tidak dapat diubah sembarangan.
+- Perubahan hanya dapat dilakukan sesuai proses revisi atau pembukaan kembali oleh Admin.
+F. Keterlambatan
+Keterlambatan memerlukan izin Admin.
+
+Izin disimpan per Media Partner dan periode, meliputi:
+- Status izin.
+- Alasan.
+- Admin pemberi izin.
+- Waktu pemberian izin.
+- Deadline tambahan jika ada.
+Jangan memberikan izin keterlambatan secara otomatis.
+G. Status
+Status periode:
+- draft
+- scheduled
+- open
+- closed
+Status submission:
+- draft
+- submitted
+- under_review
+- revision_required
+- approved
+- rejected
+Status item dokumen:
+- pending
+- uploaded
+- approved
+- revision_required
+- rejected
+Status harus konsisten antara backend dan frontend.
+
+Submission hanya menjadi approved jika seluruh item wajib telah disetujui.
+
+Status periode tidak boleh disamakan dengan status submission. Periode dapat ditutup sementara submission masih dalam proses pemeriksaan.
+
+7. DATABASE DAN DATA MODEL
+Gunakan database MySQL dengan foreign key, unique constraint, index, timestamp, dan relasi yang benar.
+
+Rancang schema bisnis setidaknya dengan entitas berikut:
+1. roles
+2. users
+3. categories
+4. media_partners
+5. category_media_partner
+6. media_partner_users
+7. activity_logs
+8. settings
+9. lpj_periods
+10. lpj_period_media
+11. lpj_types
+12. lpj_period_requirements
+13. lpj_submissions
+14. lpj_submission_items
+15. lpj_submission_item_versions
+16. lpj_files
+17. lpj_reviews
+Tambahkan tabel pendukung apabila diperlukan, seperti notifications dan tabel queue Laravel.
+
+Tabel Better Auth dikelola oleh Better Auth dan migration/schema generator resminya. Jangan membuat tabel autentikasi secara manual tanpa memeriksa dokumentasi versi yang digunakan.
+
+Perhatikan:
+- Satu Media Partner dapat memiliki beberapa akun.
+- Satu akun dapat dihubungkan dengan satu atau beberapa Media Partner sesuai kebijakan aplikasi.
+- Satu periode mempunyai banyak target Media Partner.
+- Satu periode mempunyai banyak persyaratan.
+- Satu submission dimiliki satu Media Partner untuk satu periode.
+- Satu submission memiliki banyak item persyaratan.
+- Satu item memiliki banyak versi.
+- Satu versi dapat memiliki banyak file.
+- Satu submission memiliki banyak riwayat review.
+- User dan aktivitas harus memiliki relasi audit yang jelas.
+Buat ERD dan dokumentasi schema.
+
+Gunakan migration yang dapat dijalankan ulang secara terkontrol, seeder untuk data awal, dan hindari hard-coded data operasional.
+
+Jangan menghapus data LPJ historis ketika periode ditutup.
+
+8. KEAMANAN APLIKASI
+Keamanan harus menjadi bagian arsitektur sejak awal, bukan sekadar tahap akhir.
+
+Terapkan:
+Authentication
+- Better Auth.
+- Password hashing sesuai dokumentasi.
+- Login rate limiting.
+- Session expiration.
+- Logout dan session revocation.
+- Password reset yang aman.
+- Email verification jika diperlukan.
+- Proteksi akun nonaktif.
+- Tidak ada pendaftaran publik tanpa persetujuan pengelola.
+Authorization
+- RBAC.
+- Backend Policies.
+- Middleware.
+- Periksa kepemilikan data pada setiap permintaan.
+- Cegah akses lintas Media Partner.
+- Cegah pengguna biasa mengubah role sendiri.
+- Cegah manipulasi ID untuk mengakses data pengguna lain.
+API
+- Validasi semua request.
+- Batasi CORS ke origin resmi.
+- Proteksi CSRF sesuai mekanisme autentikasi yang digunakan.
+- Rate limiting.
+- Batasi field yang dapat diubah.
+- Hindari mass assignment.
+- Jangan mengirim informasi sensitif dalam response.
+- Gunakan HTTPS pada deployment.
+- Jangan menampilkan stack trace ke pengguna produksi.
+File
+- Private storage.
+- Authorized download endpoint.
+- Validasi format dan ukuran.
+- Nama file acak pada penyimpanan.
+- Cegah path traversal.
+- Cegah akses file lintas Media Partner.
+- Jangan menyimpan dokumen LPJ pada public folder.
+Audit Log
+Catat tindakan penting:
+- Login dan logout.
+- Pembuatan akun.
+- Perubahan akun.
+- Perubahan data Media Partner.
+- Pembuatan periode.
+- Perubahan deadline.
+- Perubahan target Media Partner.
+- Izin keterlambatan.
+- Upload dokumen.
+- Pengiriman LPJ.
+- Revisi.
+- Persetujuan dan penolakan.
+- Perubahan role dan hak akses.
+Jangan menyimpan password, token, secret, atau isi dokumen sensitif di activity log.
+
+9. UI/UX DESIGN DIRECTION
+Bangun antarmuka dengan karakter:
+
+Modern Government Digital Service — Professional, Clear, Trustworthy, and Human-Centered.
+
+Aplikasi harus terasa seperti sistem informasi pemerintahan modern yang benar-benar dirancang oleh product design team, bukan template dashboard AI.
+
+Tentukan desain menggunakan UI UX Pro Max dan dokumentasikan keputusan visual di DESIGN.md.
+
+Prinsip desain:
+- Profesional dan resmi.
+- Modern tetapi tidak berlebihan.
+- Bersih dengan informasi yang mudah dipahami.
+- Memiliki hierarki visual yang jelas.
+- Memprioritaskan keterbacaan.
+- Konsisten pada seluruh halaman.
+- Tidak menggunakan dekorasi tanpa fungsi.
+- Responsif di berbagai ukuran layar.
+- Form panjang tetap mudah digunakan.
+- Tabel data memiliki filter, pencarian, pagination, dan empty state.
+- Loading, error, success, disabled, dan confirmation state harus dirancang.
+- Gunakan animasi secukupnya dan tidak mengganggu pekerjaan administratif.
+Buat komponen reusable:
+- Sidebar.
+- Navbar.
+- Breadcrumb.
+- Page header.
+- Statistik.
+- Data table.
+- Filter panel.
+- Modal.
+- Form.
+- Toast notification.
+- Confirmation dialog.
+- Status badge.
+- File uploader.
+- Timeline riwayat.
+- Pagination.
+- Empty state.
+- Loading skeleton.
+Jangan membuat semua konten menjadi card. Gunakan tabel, section, whitespace, dan hierarki layout secara tepat.
+
+10. STRUKTUR HALAMAN
+Buat halaman berikut:
+Public
+- /
+- /media-partners
+- /media-partners/[slug]
+- /about
+- /login
+Admin
+- /admin/dashboard
+- /admin/media-partners
+- /admin/media-partners/create
+- /admin/media-partners/[id]
+- /admin/categories
+- /admin/users
+- /admin/roles
+- /admin/lpj-periods
+- /admin/lpj-periods/create
+- /admin/lpj-periods/[id]
+- /admin/lpj-submissions
+- /admin/lpj-submissions/[id]
+- /admin/activity-logs
+- /admin/settings
+Media Partner
+- /media/dashboard
+- /media/profile
+- /media/lpj-periods
+- /media/lpj-periods/[id]
+- /media/submissions
+- /media/submissions/[id]
+- /media/notifications
+Boleh menyesuaikan struktur routing apabila ada alasan arsitektural, tetapi pemisahan area publik, admin, dan Media Partner harus tetap jelas.
+
+11. API CONTRACT
+Backend Laravel menggunakan prefix:
+
+/api/v1
+
+Kelompok endpoint:
+- Authentication integration.
+- Public Media Partner.
+- Public Categories.
+- Public Statistics.
+- Admin Media Partner.
+- Admin Categories.
+- Admin Users.
+- Admin Roles.
+- Admin LPJ Periods.
+- Admin LPJ Requirements.
+- Admin LPJ Targets.
+- Admin Late Permissions.
+- Admin LPJ Submissions.
+- Admin LPJ Reviews.
+- Admin Activity Logs.
+- Media Dashboard.
+- Media Profile.
+- Media LPJ Periods.
+- Media Submissions.
+- Media File Upload.
+- Media File Download.
+- Notifications.
+Buat dokumentasi OpenAPI/Swagger.
+
+Pastikan frontend menggunakan service/API layer yang terpisah dari komponen UI.
+
+Gunakan environment variable untuk konfigurasi API:
+
+LARAVEL_API_BASE_URL
+
+Jangan hard-code alamat server.
+
+12. IMPLEMENTATION WORKFLOW
+Jangan mencoba membangun semua fitur sekaligus dalam satu proses tanpa perencanaan.
+
+Kerjakan secara bertahap:
+Phase 0 — Discovery dan Preflight
+- Periksa dukungan environment Google AI Studio.
+- Periksa kemampuan membaca repository skill.
+- Identifikasi versi Next.js, Node.js, dan dependency yang relevan.
+- Verifikasi kompatibilitas Better Auth, MySQL, dan Next.js.
+- Identifikasi keterbatasan untuk menjalankan Laravel.
+- Buat keputusan arsitektur.
+- Jangan mengarang kemampuan tool atau hasil pengujian.
+Phase 1 — Foundation
+Buat:
+- Struktur Next.js.
+- TypeScript.
+- Design system.
+- DESIGN.md.
+- Layout publik.
+- Layout Admin.
+- Layout Media Partner.
+- Routing.
+- Komponen dasar.
+- Integrasi Better Auth.
+- Konfigurasi MySQL untuk autentikasi.
+- Konfigurasi JWT/JWKS.
+- Environment variable example.
+- Dokumen arsitektur.
+Pastikan login benar-benar terintegrasi, bukan hanya tampilan form.
+Phase 2 — Database dan API Contract
+Buat:
+- ERD.
+- Schema bisnis.
+- Migration plan Laravel.
+- API specification.
+- Relasi dan constraints.
+- Dokumentasi integrasi Better Auth dengan Laravel.
+Phase 3 — Public Website
+Implementasikan direktori Media Partner dari API.
+Phase 4 — Admin
+Implementasikan manajemen Media Partner, kategori, user, role, dan LPJ.
+Phase 5 — Media Partner
+Implementasikan profil, dashboard, pengiriman dokumen, status, dan riwayat LPJ.
+Phase 6 — LPJ Workflow
+Implementasikan seluruh proses submission, versi dokumen, review, revisi, approval, dan izin keterlambatan.
+Phase 7 — Security Review
+Gunakan Cloudflare Security Audit Skill pada source code yang telah dibuat.
+Phase 8 — Final Quality Assurance
+Jalankan test, build verification, UI review, dan Anti-Slop Delivery Gate.
+
+Untuk setiap phase:
+- Jelaskan pekerjaan yang dilakukan.
+- Sebutkan file yang dibuat atau diubah.
+- Tunjukkan hasil pengujian yang benar-benar dijalankan.
+- Laporkan fitur yang belum selesai.
+- Jangan mengklaim fitur berfungsi tanpa pengujian.
+Untuk eksekusi pertama, fokus pada Phase 0 dan Phase 1 terlebih dahulu. Jangan melompat ke seluruh modul bisnis sebelum fondasi autentikasi dan struktur proyek tervalidasi.
+
+13. SECURITY AUDIT DELIVERABLE
+Buat laporan keamanan berdasarkan bukti source code.
+
+Laporan setidaknya mencakup:
+- Ringkasan arsitektur dan trust boundaries.
+- Daftar attack surface.
+- Temuan keamanan.
+- File dan lokasi kode yang relevan.
+- Principal dan resource terdampak.
+- Dampak dan skenario reproduksi yang aman.
+- Rekomendasi perbaikan terkecil yang efektif.
+- Regression test yang diperlukan.
+Pisahkan hasil menjadi:
+- confirmed
+- needs_validation
+- rejected
+Jangan memberikan severity pada temuan yang belum terkonfirmasi.
+
+Jangan melakukan pengujian terhadap server produksi, layanan eksternal, atau data pengguna sebenarnya.
+
+Jika tidak tersedia sandbox yang memenuhi persyaratan Cloudflare Security Audit Skill, batasi pemeriksaan sesuai kemampuan dan nyatakan dengan jelas apa yang belum dapat diverifikasi.
+
+14. QUALITY GATE SEBELUM MENYATAKAN SELESAI
+Sebelum menyerahkan hasil:
+UI/UX
+- Layout konsisten.
+- Responsif.
+- Aksesibilitas diperiksa.
+- Tidak ada tombol mati.
+- Tidak ada link rusak.
+- Form memiliki validasi dan feedback.
+- Empty state, loading, error, dan success tersedia.
+- Tidak ada dummy action yang diklaim sebagai fitur aktif.
+Authentication
+- Login dan logout diuji.
+- Session diuji.
+- Protected routes diuji.
+- Role access diuji.
+- Invalid credential diuji.
+- Session expiration diuji sesuai kemampuan environment.
+API dan Data
+- Request tervalidasi.
+- Relasi database berjalan.
+- Unique constraints berjalan.
+- Akses data lintas Media Partner ditolak.
+- File private tidak dapat diakses tanpa otorisasi.
+Code Quality
+- Type checking.
+- Lint.
+- Production build.
+- Feature tests.
+- Tidak ada secret di source code.
+- Tidak ada dependency yang dipasang tanpa kebutuhan.
+- Dokumentasi diperbarui.
+Anti-Slop Delivery Gate
+Buat laporan PASS/FAIL dengan bukti nyata.
+
+Jangan menyatakan aplikasi production-ready jika masih ada kegagalan kritis atau pemeriksaan penting yang belum dilakukan.
+
+15. OUTPUT YANG DIHARAPKAN
+Hasil pekerjaan harus mencakup:
+1. Aplikasi Next.js yang terstruktur.
+2. Better Auth yang terintegrasi dengan benar.
+3. Design system dan DESIGN.md.
+4. Layout dan halaman awal aplikasi.
+5. Struktur integrasi Laravel API.
+6. Dokumen arsitektur.
+7. ERD dan rancangan database.
+8. API contract.
+9. Dokumen autentikasi dan keamanan.
+10. Implementation roadmap.
+11. Test report.
+12. Security audit report sesuai kemampuan environment.
+Gunakan bahasa Indonesia untuk antarmuka aplikasi, tetapi nama variabel, nama tabel, nama fungsi, dan struktur kode mengikuti konvensi teknis yang konsisten.
+
+Jangan membuat logo resmi Pemerintah Kota Palu atau menggunakan lambang pemerintah yang tidak diberikan. Gunakan placeholder identitas visual yang netral sampai aset resmi disediakan.
+
+TUJUAN AKHIR:
+
+Menghasilkan Portal Media Partner Kota Palu yang profesional, aman, dapat digunakan oleh pengelola Diskominfosantik dan Media Partner, memiliki database jangka panjang, serta dapat dikembangkan menjadi sistem informasi operasional yang sesungguhnya.
+
+Mulai dari Phase 0 dan Phase 1. Lakukan pemeriksaan terlebih dahulu sebelum membuat perubahan kode.
